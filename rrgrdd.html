@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>राष्ट्रीय गौ रक्षा दल</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+font-family:'Yatra One',cursive;
+background:linear-gradient(135deg,#fff8e1,#ffe0b2);
+scroll-behavior:smooth;
+}
+
+/* HEADER */
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 40px;
+background:linear-gradient(90deg,#ff6f00,#e65100);
+color:white;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+
+nav a{
+color:white;
+margin:0 15px;
+text-decoration:none;
+font-size:18px;
+transition:0.3s;
+}
+nav a:hover{color:yellow;}
+
+.section{
+padding:70px 20px;
+text-align:center;
+animation:fadeIn 1s ease;
+}
+
+h2{
+margin-bottom:30px;
+font-size:32px;
+color:#bf360c;
+}
+
+/* CARDS */
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 8px 25px rgba(0,0,0,0.2);
+margin:15px auto;
+max-width:900px;
+transition:0.3s;
+}
+.card:hover{
+transform:translateY(-5px);
+}
+
+/* GALLERY */
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.gallery-item{
+position:relative;
+}
+
+.gallery-item img{
+width:100%;
+border-radius:12px;
+transition:0.4s;
+}
+
+.gallery-item img:hover{
+transform:scale(1.05);
+box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+.delete-btn{
+position:absolute;
+top:5px;
+right:5px;
+background:red;
+color:white;
+border:none;
+padding:5px 8px;
+cursor:pointer;
+display:none;
+border-radius:5px;
+}
+.admin-mode .delete-btn{display:block;}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:8px;
+background:#ff6f00;
+color:white;
+cursor:pointer;
+margin:5px;
+transition:0.3s;
+}
+button:hover{
+background:#e65100;
+}
+
+/* ADMIN PANEL */
+#adminPanel{
+display:none;
+background:#fff3e0;
+padding:40px;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+font-family:'Yatra One';
+}
+
+/* I CARD */
+#icardPreview{
+width:350px;
+margin:20px auto;
+padding:20px;
+border-radius:15px;
+background:linear-gradient(135deg,#ff6f00,#bf360c);
+color:white;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+#icardPreview img{
+width:100px;
+height:120px;
+object-fit:cover;
+border-radius:10px;
+margin-bottom:10px;
+border:3px solid white;
+}
+
+footer{
+background:#333;
+color:white;
+padding:20px;
+text-align:center;
+margin-top:50px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:768px){
+header{flex-direction:column;}
+nav{margin-top:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>राष्ट्रीय गौ रक्षा दल</h2>
+<nav>
+<a href="#about">हमारे कार्य</a>
+<a href="#workers">हमारे कार्यकर्ता</a>
+<a href="#leaders">संघ के मुख्य व्यक्ति</a>
+<a href="#gallery">गैलरी</a>
+<a href="#icard">I-Card</a>
+<a href="#" onclick="showLogin()">एडमिन</a>
+</nav>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+<h2>हमारे कार्य</h2>
+<div class="card" contenteditable="false" id="aboutText">
+गौ माता की सेवा और संरक्षण हमारा मुख्य उद्देश्य है।
+</div>
+</section>
+
+<!-- WORKERS -->
+<section id="workers" class="section">
+<h2>हमारे कार्यकर्ता</h2>
+<div class="card" contenteditable="false" id="workerText">
+हमारे कार्यकर्ता देशभर में सक्रिय रूप से सेवा कार्य कर रहे हैं।
+</div>
+</section>
+
+<!-- LEADERS -->
+<section id="leaders" class="section">
+<h2>संघ के मुख्य व्यक्ति</h2>
+<div class="card" contenteditable="false" id="leaderText">
+संघ के प्रमुख मार्गदर्शक समाज सेवा में समर्पित हैं।
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+<h2>गैलरी</h2>
+<div id="galleryList" class="gallery-grid"></div>
+</section>
+
+<!-- I CARD -->
+<section id="icard" class="section">
+<h2>I-Card Generator</h2>
+
+<div id="icardPreview">
+<h3>राष्ट्रीय गौ रक्षा दल</h3>
+<img id="cardPhoto">
+<p id="cardName">नाम</p>
+<p id="cardPost">पद</p>
+<p id="cardId">ID: 0000</p>
+</div>
+
+<button onclick="window.print()">Print I-Card</button>
+</section>
+
+<!-- LOGIN -->
+<div id="loginBox" class="section" style="display:none;">
+<h2>एडमिन लॉगिन</h2>
+<input type="password" id="adminPass" placeholder="पासवर्ड">
+<button onclick="login()">लॉगिन</button>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel">
+<h2>एडमिन कंट्रोल</h2>
+
+<h3>Section Edit</h3>
+<button onclick="enableEdit()">Enable Editing</button>
+<button onclick="saveText()">Save Text</button>
+
+<h3>Gallery Upload</h3>
+<input type="file" id="galleryImage">
+<button onclick="uploadGallery()">Upload</button>
+
+<h3>I-Card Create</h3>
+<input type="text" id="nameInput" placeholder="नाम">
+<input type="text" id="postInput" placeholder="पद">
+<input type="text" id="idInput" placeholder="ID नंबर">
+<input type="file" id="photoInput">
+<button onclick="createCard()">Generate I-Card</button>
+
+<button onclick="logout()">Logout</button>
+</div>
+
+<footer>
+© 2026 राष्ट्रीय गौ रक्षा दल | सभी अधिकार सुरक्षित
+</footer>
+
+<script>
+const ADMIN_PASSWORD="12345";
+let isAdmin=false;
+
+function showLogin(){
+document.getElementById("loginBox").style.display="block";
+}
+
+function login(){
+if(document.getElementById("adminPass").value===ADMIN_PASSWORD){
+isAdmin=true;
+document.body.classList.add("admin-mode");
+document.getElementById("adminPanel").style.display="block";
+alert("Login Successful");
+}else alert("Wrong Password");
+}
+
+function logout(){
+isAdmin=false;
+document.body.classList.remove("admin-mode");
+document.getElementById("adminPanel").style.display="none";
+}
+
+function enableEdit(){
+document.getElementById("aboutText").contentEditable=true;
+document.getElementById("workerText").contentEditable=true;
+document.getElementById("leaderText").contentEditable=true;
+}
+
+function saveText(){
+localStorage.setItem("about",aboutText.innerHTML);
+localStorage.setItem("worker",workerText.innerHTML);
+localStorage.setItem("leader",leaderText.innerHTML);
+alert("Saved");
+}
+
+function loadText(){
+aboutText.innerHTML=localStorage.getItem("about")||aboutText.innerHTML;
+workerText.innerHTML=localStorage.getItem("worker")||workerText.innerHTML;
+leaderText.innerHTML=localStorage.getItem("leader")||leaderText.innerHTML;
+}
+
+function uploadGallery(){
+let file=document.getElementById("galleryImage").files[0];
+let reader=new FileReader();
+reader.onload=function(e){
+let images=JSON.parse(localStorage.getItem("gallery"))||[];
+images.push(e.target.result);
+localStorage.setItem("gallery",JSON.stringify(images));
+loadGallery();
+}
+reader.readAsDataURL(file);
+}
+
+function deleteImage(index){
+let images=JSON.parse(localStorage.getItem("gallery"));
+images.splice(index,1);
+localStorage.setItem("gallery",JSON.stringify(images));
+loadGallery();
+}
+
+function loadGallery(){
+let images=JSON.parse(localStorage.getItem("gallery"))||[];
+let gallery=document.getElementById("galleryList");
+gallery.innerHTML="";
+images.forEach((img,index)=>{
+gallery.innerHTML+=`
+<div class="gallery-item">
+<img src="${img}">
+<button class="delete-btn" onclick="deleteImage(${index})">X</button>
+</div>`;
+});
+}
+
+function createCard(){
+cardName.innerText=nameInput.value;
+cardPost.innerText=postInput.value;
+cardId.innerText="ID: "+idInput.value;
+
+let file=photoInput.files[0];
+let reader=new FileReader();
+reader.onload=function(e){
+cardPhoto.src=e.target.result;
+}
+reader.readAsDataURL(file);
+}
+
+window.onload=function(){
+loadGallery();
+loadText();
+}
+</script>
+
+</body>
+</html>
